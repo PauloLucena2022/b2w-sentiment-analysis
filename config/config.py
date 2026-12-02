@@ -37,3 +37,18 @@ CLASS_NAMES = list(LABEL_MAP.keys())
 BASELINE_PARAM_GRID = {"clf__C": [0.1, 1.0, 10.0]}
 CV_FOLDS = 3
 MAX_ITER = 2000
+
+# Diretório para cache dos embeddings gerados
+EMBEDDINGS_DIR = DATA_DIR / "embeddings"
+EMBEDDINGS_DIR.mkdir(parents=True, exist_ok=True)
+
+# Configurações do BERTimbau
+BERT_MODEL_NAME = "neuralmind/bert-base-portuguese-cased"
+BERT_MAX_LENGTH = 128
+BERT_BATCH_SIZE = 64
+BERT_POOLING = "mean"  
+
+# Grid de hiperparâmetros para ML sobre embeddings
+EMBEDDING_PARAM_GRID = {
+    "clf__C": [0.1, 1.0, 10.0],
+}
