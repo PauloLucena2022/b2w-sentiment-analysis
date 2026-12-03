@@ -26,7 +26,7 @@ def prepare_base_dataframe(df_raw):
 
     df.dropna(subset = ['review_text'], inplace = True)
     df['overall_rating'] = pd.to_numeric(df['overall_rating'], errors = "coerce")
-    df.dropna(subset = ['overall_ratings'], inplace = True)
+    df.dropna(subset = ['overall_rating'], inplace = True)
 
     df["review_title"] = df["review_title"].fillna("").astype(str).str.strip()
     df["review_text"] = df["review_text"].astype(str).str.strip()
